@@ -8,14 +8,14 @@ def home():
     return {"message": "FastAPI Kafka Demo"}
 
 @app.post("/send")
-def send_event(name: str, message: str):
+async def send_event(name: str, message: str):
 
     event = {
         "name": name,
         "message": message
     }
 
-    send_message(event)
+    await send_message(event)
 
     return {
         "status": "Message sent to Kafka",

@@ -1,11 +1,19 @@
-from kafka import KafkaProducer
+from aiokafka import AIOKafkaProducer
+import asyncio
 import json
 
-producer = KafkaProducer(
-    bootstrap_servers="localhost:9092",
-    value_serializer=lambda v: json.dumps(v).encode("utf-8")
+producer = AIOKafkaProducer(
+    bootstrap_servers="localhost:9092"
 )
 
-def send_message(message: dict):
-    producer.send("fastapi-topic", message)
-    producer.flush()
+async def send_message(message):
+
+    await producer.start()
+
+    try:
+        await producer.send_and_wait(
+            "fastapi-topic",
+            json.dumps(message).encode()
+        )
+    finally:
+        await producer.stop()

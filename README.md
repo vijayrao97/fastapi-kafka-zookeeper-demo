@@ -24,7 +24,7 @@ Kafka Producer  --->  Kafka Topic  --->  Kafka Consumer
 **Flow**
 
 1. Client sends request to FastAPI API.
-2. FastAPI sends the event to Kafka using a producer.
+2. Async FastAPI sends the event to Async Kafka using a producer.
 3. Kafka stores the event inside a topic.
 4. Consumer reads the event from the topic.
 5. Consumer processes or prints the message.
